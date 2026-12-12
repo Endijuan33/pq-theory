@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak chi-layer impossible-differential law: parity-check witnesses, 317/1024 attainable, codimension 320-960",
+  "research_direction": "Summit T2 Keccak differential trails: exact impossible transitions of the chi layer, the nonlinear step every trail must cross.",
+  "claim": "For the FIPS 202 chi layer over all 320 rows (row map y_i = x_i xor ((not x_{i+1}) and x_{i+2}), indices mod 5), the row derivative in direction a is affine: chi(x xor a) xor chi(x) = c(a) xor L_a(x), where c_i = a_i xor a_{i+2} xor a_{i+1}a_{i+2} and (L_a x)_i = a_{i+2}x_{i+1} xor a_{i+1}x_{i+2}. Hence an output difference b is attainable for input difference a iff every parity-check witness z in the left kernel of L_a, i.e. z_{i-1}a_{i+1} xor z_{i-2}a_{i-1} = 0 for all i, satisfies dot(z,b) = dot(z,c(a)); and (a,b) is an impossible differential iff some such z separates b from c(a). The row spectrum is exact by weight class: support size / parity-check count / parity-check dimension are 1/32/5 at weight 0, 4/8/3 at weight 1, 8/4/2 at weight 2, 16/2/1 at weight 3 with three consecutive ones, 8/4/2 at weight 3 otherwise, and 16/2/1 at weights 4 and 5, with support * parity-check count = 32 in every class; so at least 16 of the 32 output differences of every active row are impossible, and exactly 317 of the 1024 row difference pairs are attainable (707 impossible). For the full 320-row layer, (A,B) is impossible iff some row has a separating witness; total parity-check dimension plus total support exponent is exactly 1600; and for a fully active input difference the total parity-check dimension lies in [320,960], the endpoints attained exactly by the all-(weight>=4 or consecutive-3) rows and the all-weight-1 rows respectively, both of which occur. Every Keccak differential trail crossing a chi layer must avoid these impossible transitions row by row.",
+  "novelty": "Deduped 2026-12-12 against all 393 pq-theory PR titles (open and closed, through #393) and all 152 research-branch submissions: zero hits for impossible, DDT, attainable, left kernel, or support size. The Reed-Solomon correlated-agreement angle was rejected on this dedupe: 19 correlated-agreement PRs and 31 Johnson PRs (including pending #392 Johnson defect budget and #393 conflict counts) saturate that space, so another exact RS budget would read as an increment. This is the impossible-differential side of Summit T2, distinct from pending #372 (boomerang BCT quartet law: a different table), from #14 (chi-row differential uniformity 8: the maximum DDT entry, with no support classification or witness criterion), and from the linear-hull (#286), Walsh-mask (#254) and integral (#284) neighbours. No record states the affine derivative form with its parity-check witness iff, the weight-class support/parity-check spectrum, the 317/1024 attainable count, or the 320-row codimension range [320,960] with endpoint classification.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/372",
+      "relationship": "Exact Keccak chi-layer boomerang law (BCT spectrum, uniformity-16 extremal class). Boomerang quartets are a different table from the DDT support and parity-check impossible-differential criterion proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/14",
+      "relationship": "Exact Keccak chi-row differential uniformity 8 as a T2.3 component. Gives the maximum DDT entry only; no attainable-support classification, separating-witness criterion, 317/1024 count, or layer codimension."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/286",
+      "relationship": "Sharp two-layer Keccak linear hull support for a column output. Linear (mask) side over two layers, not the one-layer differential support or its parity-check witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/284",
+      "relationship": "Nested Keccak integrals attaining the 320-bit column saturation bound. Integral/division property, distinct from impossible differentials."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/392",
+      "relationship": "Pending exact Johnson defect budget for Reed-Solomon lists (Summit T5). Different summit and quantity; cited because its presence, with 19 correlated-agreement and 31 Johnson PRs, is why this bundle pivots to T2 instead of another RS budget."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak chi step formalized here; no text or code copied.",
+        "priority_evidence": "FIPS 202, published 2015."
+      }
+    ],
+    "discovery_basis": "Expanded the chi derivative coordinatewise: the quadratic term contributes constant a_i xor a_{i+2} xor a_{i+1}a_{i+2} plus linear term a_{i+2}x_{i+1} xor a_{i+1}x_{i+2}, so attainable output differences form an affine coset whose parity checks are the left kernel z_{i-1}a_{i+1} xor z_{i-2}a_{i-1} = 0. Computed the DDT support and left-kernel size for all 32 row input differences in Python: support/parity-check/dimension follow the weight class (consecutive-3 splitting weight 3), 317 of 1024 pairs attainable. Formalized the affine identity algebraically, the witness criterion and spectrum by kernel decide over Bool 5-tuples, and the 320-row codimension arguments by induction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-layer-impossible-differential-law.json",
+    "reproduce": "Verify ChiImp.exact_impossible_law under Lean 4.36 Policy v7; locally kernel-checked (lean --trust=0 -DwarningAsError=true exit 0), axioms propext/Classical.choice/Quot.sound only, canonical statement approx 28482 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original computation, formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, axioms propext/Classical.choice/Quot.sound only, no sorry."
+  },
+  "limitations": "One chi layer only: no claim about impossible trails through theta/rho/pi/iota or multi-round Keccak; the layer statement is the row-wise product form every trail crossing must respect, not a multi-round trail bound. States are row functions indexed by Nat with only indices below 320 constrained. The row spectrum and witness criterion are finite checks over the 32 row differences (kernel decide, no native_decide); the parity-check dimension is defined arithmetically from the weight class and tied to the actual parity-check count by the spectrum clause (support * count = 32 with both values listed per class), not by a general linear-algebra dimension theorem."
+}
