@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact Johnson defect budget for Reed-Solomon lists: variance + intersection slack + L^2 excess = Lns, equality iff constant profile",
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact Johnson-regime list-size defect budget and extremal profile classification.",
+  "claim": "Profile model of a list of L distinct Reed-Solomon codewords of dimension k=t+1, each agreeing with a received centre in exactly a=t+s of n positions, with agreement-multiplicity profile r (r i = number of list words agreeing with the centre at position i, so sum_i r i = L*a). Two distinct degree-<k polynomials agree in at most t=k-1 positions, so the ordered pairwise intersection count sum_i r i*(r i-1) is at most L*(L-1)*t; v is its exact slack, s=a-(k-1) is the agreement excess past the MDS/Singleton pairwise cap, and pairDefect = sum_{i<j} (r i-r j)^2 is the profile variance numerator. Then the defect budget is exact in every regime: (1) above/at Johnson, a*a=n*t+d, pairDefect + n*v + L*L*d = L*n*s, hence L*d <= n*s (Johnson list bound), each defect term individually at most L*n*s, with equality L*d=n*s iff the profile is constant on all n positions and v=0 (every pairwise intersection saturates the cap t); at the Johnson boundary d=0, pairDefect+n*v=L*n*s exactly, and at Singleton-adjacent agreement s=1 the budget is L*n. (2) Below Johnson, n*t=a*a+e, pairDefect+n*v = L*n*s + L*L*e exactly, so the combined defect exceeds L*n*s by exactly L*L*e and equals it iff e=0. (3) A constant profile r i=r 0 has n*(r 0)=L*a. (4) Sharpness: the Fano parameters (n,L,a,t,s,d)=(7,7,3,1,2,2) with constant profile r=3 satisfy both profile equations with v=0, pairDefect=0, and L*d=n*s, so the budget and its equality class are attained.",
+  "novelty": "Deduped 2026-12-12 against all 382 pq-theory PR titles (open and closed) and all 149 research-branch submissions: zero hits for defect, slack, variance, pairwise, Cauchy, or convex; the only Johnson-equality neighbour is PR #163 (equality lists on projective power subgroups, a specific family) and the only Singleton neighbour is PR #91 (generalized Singleton bound at any list size). This is not the Johnson correlated-agreement theorem (PR #17), not a specific-family list computation, and not an agreement moment identity (PR #357): it is the exact three-term defect budget of the Johnson double count itself, pricing profile variance, pairwise-intersection slack, and Johnson excess against each other with an iff extremal classification (constant profile plus saturated intersections), the exact boundary and below-Johnson phases, and a sharp Fano witness. Any T5.1/T5.2 list-size or correlated-agreement argument through the Johnson double count must respect this budget; near-equality lists are forced to have near-constant agreement profiles and near-saturated pairwise intersections, quantitatively.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Full Johnson-regime correlated agreement for Reed-Solomon codes (T5.1). Proves the proximity conclusion; does not state the exact defect budget, variance/slack decomposition, or iff extremal profile classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/163",
+      "relationship": "Exact Johnson equality lists for Reed-Solomon codes on projective power subgroups. A specific extremal family; no general defect identity, below-Johnson phase, or constant-profile iff for arbitrary lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Generic Reed-Solomon codes meet the generalized Singleton bound at any list size. Singleton-side bound; no Johnson excess term, profile variance, or intersection-slack budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+      "relationship": "Exact factorial moments of Reed-Solomon agreement to any centre. Moment identities over centres; not the fixed-centre list defect budget or its equality classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/378",
+      "relationship": "Exact unique-decoding correlated agreement (l*n for curves) at every radius. Unique-decoding regime; the Johnson-regime defect budget here governs lists beyond unique decoding."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Identified the exact slack form of the Johnson double count: the variance identity pairDefect + (sum r)^2 = n * sum r^2, composed with sum r = L*a and the pairwise-intersection cap with slack v, rearranges to pairDefect + n*v + L^2*d = L*n*s above Johnson and pairDefect + n*v = L*n*s + L^2*e below it, with equality iff the profile is constant (pairDefect=0) and intersections saturate (v=0); Fano parameters attain it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-johnson-defect-budget-law.json",
+    "reproduce": "Verify RsJohnsonDefect.exact_rs_johnson_defect_law under Lean 4.36 Policy v7; locally kernel-checked (lean --trust=0 -DwarningAsError=true exit 0), axioms propext/Classical.choice/Quot.sound only, canonical statement approx 14957 B by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0, axioms propext/Classical.choice/Quot.sound only, no sorry."
+  },
+  "limitations": "Profile-level combinatorial core: the artifact takes the two agreement-profile equations (sum r = L*a and the pairwise-intersection cap with slack v) as hypotheses, which is exactly the data a Reed-Solomon list presents (distinct degree-<k polynomials agree in at most k-1=t positions); it does not formalise polynomials or evaluation domains, and it assumes exactly-a agreement (lists with agreement at least a present a profile with sum at least L*a, to which the budget applies after trimming to an exactly-a sub-profile only when such trimming is available). The Fano witness shows sharpness in the profile model, not that a Reed-Solomon list attains equality at those parameters. No improvement of the Johnson radius itself is claimed; the content is the exact defect budget, its phases, and the iff extremal classification."
+}
