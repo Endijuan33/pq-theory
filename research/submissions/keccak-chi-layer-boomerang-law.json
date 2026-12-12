@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak chi-layer boomerang law: BCT spectrum, uniformity-16 extremal class, one bit per doubly active row",
+  "research_direction": "Summit T2 differential components: exact boomerang (rectangle-switch) weight of the Keccak-f[1600] chi layer.",
+  "claim": "For the Keccak chi row S-box (FIPS 202) with boomerang connectivity table BCT(a,b) = #{x : chi^-1(chi x xor b) xor chi^-1(chi (x xor a) xor b) = a} over the 32 rows, and for the full 320-row chi layer with input difference A, output difference B, and k doubly active rows (both differences nonzero): (1) exact row spectrum BCT(a,b) in {0,2,4,8,12,16,32}, with BCT = 32 iff a = 0 or b = 0; (2) boomerang uniformity exactly 16 for a,b nonzero, attained iff a is a unit vector e_i and b vanishes at positions i and i-1 while meeting {i+2,i+3} (position i+1 free; exactly 30 extremal pairs); (3) weight restrictions: BCT = 2 forces wt(a) >= 3, wt(a) >= 4 with b nonzero forces BCT in {0,2}, and wt(a) = 1 with b nonzero forces BCT in {0,4,8,12,16}; (4) full-layer count at most 2^(1600-k), i.e. boomerang probability at most 2^(-k): at least one bit of boomerang weight per doubly active row, with equality iff every doubly active row is in the extremal class; (5) a nonzero full-layer count is at least 2^(1600-4k), with equality iff every doubly active row has BCT entry exactly 2; (6) the full-layer count vanishes iff some row BCT entry vanishes. The inverse chi row is given in algebraic normal form and proved inverse to chi on all 32 rows inside the artifact.",
+  "novelty": "Deduped 2026-12-12 against all 369 pq-theory PR titles (open and closed) and all 142 research-branch submissions: zero hits for boomerang, BCT, connectivity table, or second-order differential. This is not the first-order differential uniformity of the chi row (PR #10/#14, max DDT entry 8) and not a kernel rectangle switch through theta (PR #264/#276): it is the exact second-order rectangle/boomerang switch law of the nonlinear chi layer itself, with the full BCT spectrum, an iff characterization of the uniformity-16 extremal pairs, weight restrictions, and both full-layer extremes (cap 2^(1600-k) and nonzero floor 2^(1600-4k)) with iff equality conditions. Boomerang trails are a standard differential-cryptanalysis route that the T2 trail-weight ladder does not yet price: this gives the exact per-row switch weight (at least 1 bit per doubly active row, exactly 1 iff extremal) that any boomerang trail bound through chi must compose.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/10",
+      "relationship": "Exact Keccak chi-row first-order differential uniformity = 8 (DDT maximum, active-row weight >= 2). First-order only; no boomerang/BCT entry, spectrum, extremal class, or full-layer rectangle count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/276",
+      "relationship": "Sharp six-row minimum for two-layer kernel rectangle switches through theta. A linear-layer kernel switch count, not the nonlinear chi S-box boomerang connectivity table or its layer law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/351",
+      "relationship": "Seven Keccak-f[1600] differential trail states weigh at least 71 (first-order trail weight, Summit T2). This bundle prices the complementary boomerang switch through chi, which first-order trail weight does not bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/649",
+      "relationship": "Exact first-order differential loss law of the full chi layer (sibling track). First-order fibers only; the boomerang count here is a second-order rectangle quantity with a different spectrum and extremal class."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Computed the chi row BCT exactly (spectrum {0,2,4,8,12,16,32}, uniformity 16 on 30 extremal pairs), identified the extremal class structurally (unit input difference, output difference vanishing at i and i-1 and meeting {i+2,i+3}), wrote the inverse chi row in algebraic normal form, and composed the 320 independent rows into exact cap/floor/vanishing laws in the doubly active row count."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-layer-boomerang-law.json",
+    "reproduce": "Verify KeccakChiBoomerang.exact_chi_layer_boomerang_law under Lean 4.36 Policy v7; locally kernel-checked (lean --trust=0 -DwarningAsError=true and leanchecker exit 0), axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0 with leanchecker, axioms propext/Classical.choice/Quot.sound only, no sorry."
+  },
+  "limitations": "Chi layer only: this prices one boomerang switch through the nonlinear layer, not a full multi-round boomerang trail through theta/rho/pi, and does not by itself improve the T2 first-order trail-weight bound. Row codes are naturals below 32 and the layer statement assumes all 320 row codes of both differences are below 32. The BCT spectrum and extremal class are exact finite checks over the 32x32 difference pairs, composed analytically over rows; no claim about boomerang attacks on full Keccak-f[1600] beyond the per-switch weight law."
+}
